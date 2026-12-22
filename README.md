@@ -53,6 +53,11 @@ Intent**. The bot uses it for the player and champion roles. It does not ask for
 The bot asks trivia_service for stored questions. If the bank is short, it asks the
 service to generate more. Every call has a timeout. See [docs/QUESTIONS.md](docs/QUESTIONS.md).
 
+## Data
+
+The bot keeps players, games, answers and champions in its own SQLite store. The
+container migrates it before the bot starts. See [docs/DATA.md](docs/DATA.md).
+
 ## Tests
 
 Tests run in Docker:
