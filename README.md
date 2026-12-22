@@ -48,6 +48,11 @@ Intent**. The bot uses it for the player and champion roles. It does not ask for
 |---|---|---|
 | `/admin sync` | the bot's owner | Syncs the slash commands with Discord. |
 
+## Questions
+
+The bot asks trivia_service for stored questions. If the bank is short, it asks the
+service to generate more. Every call has a timeout. See [docs/QUESTIONS.md](docs/QUESTIONS.md).
+
 ## Tests
 
 Tests run in Docker:
