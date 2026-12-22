@@ -3,7 +3,7 @@
 FROM python:3.15-slim
 
 WORKDIR /src
-COPY pyproject.toml ./
+COPY pyproject.toml alembic.ini ./
 COPY src ./src
 RUN pip install --no-cache-dir -e ".[test]"
 COPY tests ./tests
@@ -14,4 +14,5 @@ VOLUME /data
 USER bot
 
 # CI runs the tests with its own command (pytest -q).
-CMD ["python", "-m", "trivia_bot"]
+# The store is migrated to the latest schema before the bot starts (docs/DATA.md).
+CMD ["sh", "-c", "alembic upgrade head && exec python -m trivia_bot"]
